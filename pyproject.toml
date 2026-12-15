@@ -5,7 +5,10 @@ description = "perplexity for cli."
 readme = "README.md"
 authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gamil.com" }]
 requires-python = ">=3.11"
-dependencies = ["httpx2>=2.18.1"]
+dependencies = [
+    "httpx2>=2.18.1",
+    "rich>=15.0.0",
+]
 
 
 [project.scripts]

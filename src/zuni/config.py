@@ -63,7 +63,6 @@ class GetConfig:
         if key:
             return key
         kv = env_value.strip("ZUNI_")
-        print(kv)
         auth = self.get_auth(key=kv)
         if kv == "API_KEY":
             key = auth.api_key

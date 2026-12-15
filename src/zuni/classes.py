@@ -13,7 +13,8 @@ class Auth:
 
 @dataclass
 class Chat:
-    history: list[dict[str, str]]
+    def __init__(self) -> None:
+        self.history = []
 
     def add_msg(
         self,
