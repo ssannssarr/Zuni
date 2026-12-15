@@ -77,6 +77,17 @@ wheels = [
 ]
 
 [[package]]
+name = "ssannssarr-zuni"
+version = "2.0.0"
+source = { editable = "." }
+dependencies = [
+    { name = "httpx2" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "httpx2", specifier = ">=2.18.1" }]
+
+[[package]]
 name = "truststore"
 version = "0.10.5"
 source = { registry = "https://pypi.org/simple" }
@@ -93,14 +104,3 @@ sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
 ]
-
-[[package]]
-name = "zuni"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "httpx2" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "httpx2", specifier = ">=2.18.1" }]

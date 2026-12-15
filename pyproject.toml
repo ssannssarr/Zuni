@@ -1,16 +1,18 @@
 [project]
-name = "zuni"
-version = "0.1.0"
-description = "Add your description here"
+name = "ssannssarr.zuni"
+version = "2.0.0"
+description = "perplexity for cli."
 readme = "README.md"
 authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gamil.com" }]
 requires-python = ">=3.11"
-dependencies = [
-    "httpx2>=2.18.1",
-]
+dependencies = ["httpx2>=2.18.1"]
+
 
 [project.scripts]
 zuni = "zuni:main"
+
+[tool.uv.build-backend]
+module-name = "zuni"
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
