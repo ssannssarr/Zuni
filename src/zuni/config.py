@@ -3,7 +3,6 @@
 import json
 import os
 from pathlib import Path
-from re import A
 
 from zuni import Auth
 from zuni.errors import ConfigError
@@ -53,6 +52,13 @@ class GetConfig:
         self,
         env_value: str,
     ) -> str | None:
+        """
+        This is the main logic of getting auth values in order
+        env > AUTH_FILE
+
+        args:
+            env_value: This the  key_value that the fucntions checks for.
+        """
         key = os.getenv(env_value)
         if key:
             return key
@@ -68,7 +74,9 @@ class GetConfig:
 
         return key
 
+    def auth(self):
+        api_key = self._get_values(env_value="ZUNI_API_KEY")
+        base_url = self._get_values(env_value="ZUNI_BASE_URL")
+        model = self._get_values(env_value="ZUNI_MODEL")
 
-a = GetConfig()
-print(a._get_values(env_value="ZUNI_API_KEY"))
-print(a._get_values(env_value="ZUNI_BASE_URL"))
+        return Auth(api_key=api_key, base_url=base_url, model=model)
