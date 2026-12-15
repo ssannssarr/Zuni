@@ -1,0 +1,26 @@
+"This file contains the all data classes that are needed"
+
+from dataclasses import dataclass
+from typing import Literal
+
+
+@dataclass
+class Auth:
+    base_url: str
+    api_key: str
+    model: str
+
+
+@dataclass
+class Chat:
+    history: list[dict[str, str]]
+
+    def add_msg(
+        self,
+        role: Literal["user", "system", "assistat"],
+        content: str,
+    ) -> None:
+        self.history.append({"role": role, "content": content})
+
+    def get_history(self) -> list[dict[str, str]]:
+        return self.history
