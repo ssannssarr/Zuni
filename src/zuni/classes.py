@@ -6,9 +6,9 @@ from typing import Literal
 
 @dataclass
 class Auth:
-    base_url: str
-    api_key: str
-    model: str
+    base_url: str | None
+    api_key: str | None
+    model: str | None
 
 
 @dataclass
