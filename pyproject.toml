@@ -1,0 +1,17 @@
+[project]
+name = "zuni"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gamil.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx2>=2.18.1",
+]
+
+[project.scripts]
+zuni = "zuni:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
