@@ -1,6 +1,6 @@
 [project]
-name = "ssannssarr.zuni"
-version = "2.0.0"
+name = "zuni-search"
+version = "1.0.0"
 description = "perplexity for cli."
 readme = "README.md"
 authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gamil.com" }]
