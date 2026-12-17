@@ -1,19 +1,21 @@
 from typing import Any
-import httpx2
-from zuni import Config
+import httpx
+from zuni.config import GetConfig
+
+Config = GetConfig().auth()
 
 
-class OpenAI:
+class ComVars:
     def __init__(self):
-        self.client = httpx2.AsyncClient(base_url=Config.base_url)
+        self._client = httpx.AsyncClient(base_url=Config.base_url, timeout=60)
 
-    def headers(self) -> dict[str, str]:
+    def _headers(self) -> dict[str, str]:
         return {
             "Authorization": f"Bearer {Config.api_key}",
             "Content-Type": "application/json",
         }
 
-    def payload(
+    def _payload(
         self,
         chat: list[dict[str, str]] | None,
         tools: list[dict[str, Any]] | None = None,
@@ -24,14 +26,14 @@ class OpenAI:
 
         return data
 
-    async def call(
-        self,
-        chat: list[dict[str, str]] | None,
-        tools: list[dict[str, Any]] | None = None,
+
+class Responses(ComVars):
+    async def create(
+        self, chat: list[dict[str, str]], tools: list[dict[str, Any]] | None = None
     ):
-        res = await self.client.post(
+        res = await self._client.post(
             url="/responses",
-            headers=self.headers(),
-            json=self.payload(tools=tools, chat=chat),
+            headers=self._headers(),
+            json=self._payload(chat=chat, tools=tools),
         )
         return res.json()

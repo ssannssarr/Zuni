@@ -24,58 +24,30 @@ class GetConfig:
         # TODO
         pass
 
-    def get_auth(
-        self,
-        key: str,
-    ) -> Auth:
-        """
-        This check and loads the AUTH_FILE
-        """
-        self._check_config_dir()
-        # This is for AUTH_FILE checking
+    def _read_auth_file(self):
         if not AUTH_FILE.exists():
-            raise ConfigError(
-                f"The {AUTH_FILE} dont exists.\nTry: zuni config or create it manually!"
-            )
-
-        # this opens AUTH_FILE
-        with AUTH_FILE.open(mode="r", encoding="utf-8") as file:
-            auth = json.load(file)
+            return {}
         try:
-            return Auth(
-                api_key=auth["API_KEY"], base_url=auth["BASE_URL"], model=auth["MODEL"]
-            )
-        except KeyError:
-            raise ConfigError(f"{key} not found neither in enviroment or {AUTH_FILE}.")
-
-    def _get_values(
-        self,
-        env_value: str,
-    ) -> str | None:
-        """
-        This is the main logic of getting auth values in order
-        env > AUTH_FILE
-
-        args:
-            env_value: This the  key_value that the fucntions checks for.
-        """
-        key = os.getenv(env_value)
-        if key:
-            return key
-        kv = env_value.strip("ZUNI_")
-        auth = self.get_auth(key=kv)
-        if kv == "API_KEY":
-            key = auth.api_key
-        elif kv == "BASE_URL":
-            key = auth.base_url
-        elif kv == "MODEL":
-            key = auth.model
-
-        return key
+            with AUTH_FILE.open("r", encoding="utf-8") as f:
+                return json.load(f)
+        except json.JSONDecodeError:
+            raise ConfigError(f"The {AUTH_FILE} is malformed!!")
 
     def auth(self):
-        api_key = self._get_values(env_value="ZUNI_API_KEY")
-        base_url = self._get_values(env_value="ZUNI_BASE_URL")
-        model = self._get_values(env_value="ZUNI_MODEL")
+        file_val = self._read_auth_file()
+        values = {
+            name: os.getenv(f"ZUNI_{name}") or file_val.get(name)
+            for name in ("API_KEY", "BASE_URL", "MODEL")
+        }
+        missing = [name for name, value in values.items() if not value]
+        if missing:
+            raise ConfigError(
+                f"Missing {', '.join(missing)}. Set ZUNI_* environment variables "
+                f"or add them to {AUTH_FILE}."
+            )
 
-        return Auth(api_key=api_key, base_url=base_url, model=model)
+        return Auth(
+            api_key=values["API_KEY"],
+            base_url=values["BASE_URL"],
+            model=values["MODEL"],
+        )
