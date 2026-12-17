@@ -1,21 +1,65 @@
 [project]
 name = "zuni-search"
-version = "1.0.0"
-description = "perplexity for cli."
+version = "1.0.1"
+description = "Perplexity for the CLI: ask questions and get sourced answers in your terminal."
 readme = "README.md"
-authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gamil.com" }]
+authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gmail.com" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+keywords = ["cli", "search", "terminal", "perplexity", "ai", "rich"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Utilities",
+]
 dependencies = [
     "httpx2>=2.18.1",
     "rich>=15.0.0",
 ]
 
+[project.urls]
+Homepage = "https://ssannssarr.github.io/Zuni"
+Documentation = "https://ssannssarr.github.io/Zuni"
+Repository = "https://github.com/ssannssarr/Zuni"
+Issues = "https://github.com/ssannssarr/Zuni/issues"
 
 [project.scripts]
 zuni = "zuni:main"
 
+[dependency-groups]
+dev = [
+    "pylint>=3.3",
+    "pyright>=1.1.390",
+    "pytest>=8.0",
+]
+
 [tool.uv.build-backend]
 module-name = "zuni"
+
+[tool.pylint.main]
+py-version = "3.11"
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pylint."messages control"]
+disable = ["missing-module-docstring"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
