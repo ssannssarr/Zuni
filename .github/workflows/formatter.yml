@@ -2,14 +2,14 @@ name: Formatter
 
 on:
   push:
-    branch: [main]
+    branches: [main]
 
 permissions:
   contents: write
 
 jobs:
   ruff-check:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
