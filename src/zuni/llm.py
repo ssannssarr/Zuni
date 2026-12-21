@@ -5,15 +5,15 @@ import httpx
 from zuni.classes import LLMResponse
 from zuni.config import GetConfig
 
-Config = GetConfig().auth()
+CONFIG = GetConfig().auth()
 
 
 class Responses:
     def __init__(self) -> None:
         self._client = httpx.AsyncClient(
-            base_url=Config.base_url,
+            base_url=CONFIG.base_url,
             headers={
-                "Authorization": f"Bearer {Config.api_key}",
+                "Authorization": f"Bearer {CONFIG.api_key}",
                 "Cntent-Type": "application/json",
             },
         )
@@ -21,7 +21,7 @@ class Responses:
     def _payload(
         self, chat: list[dict[str, str]], tools: list[dict[str, Any]] | None = None
     ):
-        data = {"model": Config.model, "input": chat}
+        data = {"model": CONFIG.model, "input": chat}
 
         if tools:
             data["tools"] = tools
