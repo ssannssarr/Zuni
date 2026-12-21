@@ -1,6 +1,5 @@
 from zuni.classes import Auth, Chat
 
-
 __all__ = ["Auth", "Chat"]
 
 

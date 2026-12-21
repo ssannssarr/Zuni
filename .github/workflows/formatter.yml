@@ -1,0 +1,43 @@
+name: Formatter
+
+on:
+  push:
+    branch: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  ruff-check:
+    run-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Set up pyhton
+        run: uv pyhton install 3.11
+
+      - name: Install Dependencies
+        run: uv sync --locked
+
+      - name: Fix lint
+        run: uv run ruff check --fix .
+
+      - name: Format
+        run: uv run ruff format .
+
+      - name: Commit Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if ! git diff --cached --quite; then
+            git commit -m "style: auto-format by github-actions"
+            git push origin HEAD:main
+          fi
