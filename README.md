@@ -33,17 +33,17 @@ Zuni aims to provide a terminal-native AI experience with:
 
 ## Tech Stack
 
-|Technology| Purpose|
+|Technology|Purpose|
 |---|---|
-|Python 3.11+| Core language|
-|httpx2| Asynchronous HTTP communication|
-|Rich| Terminal presentation|
-|OpenAI-compatible APIs| LLM communication|
-|uv| Dependency and package management|
+|Python 3.11+|Core language|
+|httpx2|Asynchronous HTTP communication|
+|Rich|Terminal presentation|
+|OpenAI-compatible APIs|LLM communication|
+|uv|Dependency and package management|
 
 ## Installation
 
-### Requirements:
+### Requirements
 
 - Python 3.11+
 - [uv](https://docs.astral.sh/uv/)
@@ -51,7 +51,7 @@ Zuni aims to provide a terminal-native AI experience with:
 
 **From Source:**
 
-```sh 
+```sh
 git clone https://github.com/ssannssarr/Zuni.git
 
 cd Zuni
