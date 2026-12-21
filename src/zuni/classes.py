@@ -27,16 +27,11 @@ class Chat:
 
 
 @dataclass
-class FunctionCall:
-    name: str
-    args: Any
-
-
-@dataclass
-class LlmResponse:
-    model: str
-    output: list[dict[str, Any]]
-    output_text: str
-    resoning_text: str
-    is_function_call: bool
-    function_call: FunctionCall
+class LLMResponse:
+    model: str | None = None
+    output: dict[str, str] | None = None
+    output_text: str | None = None
+    resoning_text: str | None = None
+    is_function_call: bool = False
+    function_args: dict[str, Any] | None = None
+    function_name: str | None = None
