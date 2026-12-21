@@ -20,8 +20,8 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
 
-      - name: Set up pyhton
-        run: uv pyhton install 3.11
+      - name: Set up python
+        run: uv python install 3.11
 
       - name: Install Dependencies
         run: uv sync --locked
