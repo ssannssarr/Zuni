@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [{ name = "ssannssarr", email = "ssantanusarkar8@gmail.com" }]
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 keywords = ["cli", "search", "terminal", "perplexity", "ai", "rich"]
 classifiers = [
   "Environment :: Console",
@@ -32,12 +32,7 @@ Issues = "https://github.com/ssannssarr/Zuni/issues"
 zuni = "zuni:main"
 
 [dependency-groups]
-dev = [
-    "pylint>=3.3",
-    "pyright>=1.1.390",
-    "pytest>=8.0",
-    "ruff>=0.17.7",
-]
+dev = ["pylint>=3.3", "pyright>=1.1.390", "pytest>=8.0", "ruff>=0.17.7"]
 
 [tool.uv.build-backend]
 module-name = "zuni"

@@ -15,3 +15,11 @@ class ConfigError(ZuniError):
 
 class APIError(ZuniError):
     "For API related Errors"
+
+
+class NetworkError(ZuniError):
+    "For httpx client network errors"
+
+
+class RateLimitError(ZuniError):
+    "For rate limits"
