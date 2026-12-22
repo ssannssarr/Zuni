@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from typing import Any
 import asyncio
+from typing import Any
 
 import httpx
+
 from zuni.classes import OpenAIResponse
+from zuni.config import Auth, GetConfig
 from zuni.errors import *
-from zuni.config import GetConfig, Auth
 
 CONFIG: Auth = GetConfig().auth()
 RETRY_STATUS: set[int] = {429, 500, 502, 503, 504}
