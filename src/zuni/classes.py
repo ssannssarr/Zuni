@@ -49,3 +49,15 @@ class OpenAIResponse:
                         texts.append(content.get("text", ""))
 
         return "\n".join(texts)
+
+    @property
+    def reasoning_text(self):
+        reasoning_texts: list[str] = []
+
+        for item in self.output:
+            if item.get("type") == "reasoning":
+                for content in item.get("content", []):
+                    if content.get("type") == "reasoning_text":
+                        reasoning_texts.append(content.get("text", ""))
+
+        return "\n".join(reasoning_texts)
