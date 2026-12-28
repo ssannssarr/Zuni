@@ -1,9 +1,11 @@
 import json
 from typing import Any
+
 import httpx
-from zuni.llm.base import BaseClient, CONFIG
-from zuni.errors import *
+
 from zuni.classes import OpenAIResponse
+from zuni.errors import *
+from zuni.llm.base import CONFIG, BaseClient
 
 
 class Responses(BaseClient):

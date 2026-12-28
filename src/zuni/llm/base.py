@@ -1,11 +1,14 @@
 from __future__ import annotations
+
 import asyncio
-from typing import Any
 import json
-from zuni.errors import *
-import httpx
-from zuni.config import Auth, GetConfig
 from abc import ABC, abstractmethod
+from typing import Any
+
+import httpx
+
+from zuni.config import Auth, GetConfig
+from zuni.errors import *
 
 CONFIG: Auth = GetConfig().auth()
 RETRY_STATUS: set[int] = {429, 500, 502, 503, 504}
