@@ -3,9 +3,9 @@ from typing import Any
 
 import httpx
 
-from zuni.llm.parser import *
 from zuni.errors import *
 from zuni.llm.base import CONFIG, BaseClient
+from zuni.llm.parser import *
 
 
 class Responses(BaseClient):
