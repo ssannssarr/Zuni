@@ -42,13 +42,16 @@ class OpenAICompletions:
     def __init__(self, data: dict[str, Any]):
         self.data = data
 
-    @property
-    def model(self) -> str:
-        return self.data.get("model", "")
-
+    # <----internals--->
     @property
     def choices(self) -> list[dict[str, Any]]:
         return self.data.get("choices", [])
+
+    # </---internal---->
+
+    @property
+    def model(self) -> str:
+        return self.data.get("model", "")
 
     @property
     def output_text(self) -> str:
@@ -57,3 +60,43 @@ class OpenAICompletions:
     @property
     def reasoning_text(self) -> str:
         return self.choices[0].get("message", {}).get("reasoning", "")
+
+
+class AnthropicMessages:
+    def __init__(
+        self,
+        data: dict[str, Any],
+    ) -> None:
+        self.data = data
+
+    # <----internal---->
+    @property
+    def content(self) -> list[dict[str, Any]]:
+        return self.data.get("content", [{}])
+
+    # </---internal---->
+    @property
+    def model(self) -> str:
+        return self.data.get("model", "")
+
+    @property
+    def reasoning_text(self) -> str:
+        texts: list[str] = []
+
+        for content in self.content:
+            if content.get("type") == "thinking":
+                texts.append(content.get("thinking", ""))
+
+        text: str = "\n".join(texts)
+        return text
+
+    @property
+    def output_text(self) -> str:
+        texts: list[str] = []
+
+        for content in self.content:
+            if content.get("type") == "text":
+                texts.append(content.get("text", ""))
+
+        text: str = "\n".join(texts)
+        return text

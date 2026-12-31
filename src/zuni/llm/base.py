@@ -19,7 +19,10 @@ class BaseClient(ABC):
         self.retries: int = 4
         self.timeout: float = 60.0
         self.base_url: str = CONFIG.base_url
-        self.headers: dict[str, str] = {"Authorization": f"Bearer {CONFIG.api_key}"}
+        self.headers: dict[str, str] = {
+            "Authorization": f"Bearer {CONFIG.api_key}",
+            "Content-Type": "application/json",
+        }
         self._client = httpx.AsyncClient(
             base_url=self.base_url, timeout=self.timeout, headers=self.headers
         )
