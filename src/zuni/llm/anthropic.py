@@ -1,8 +1,9 @@
 from typing import Any
 
+import httpx
+
 from zuni.llm.base import CONFIG, BaseClient
 from zuni.llm.parser import *
-import httpx
 
 
 class Messages(BaseClient):
